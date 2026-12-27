@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict')
+const {readFileSync}=require('node:fs')
+const calendar = new Function(readFileSync(__dirname+'/almanac.js','utf8')+'; return alm')()
+assert.equal(calendar.days.length,365)
+assert.equal(calendar.flips.length,18)
+assert.deepEqual(calendar.flips.filter(d=>!d.now.off).map(d=>d.id),[131,214,215,216,217,614,920,921])
+assert.deepEqual(calendar.flips.filter(d=>d.now.off).map(d=>d.id),[205,207,208,209,210,220,425,609,915,918])
+assert.deepEqual(calendar.days.filter(d=>d.old.mark!==d.now.mark&&!d.changed).map(d=>d.id),[206,612,613,919])
+for (const d of calendar.days) {
+  const then=Date.UTC(2021,d.month-1,d.day)
+  const now=Date.UTC(2027,d.month-1,d.day)
+  assert.equal(new Date(then).getUTCDay(),d.dow)
+  assert.equal((now-then)/86400000,2191)
+}
+console.log('365 days compared. 18 work/rest reversals, 4 annotation-only changes.')
