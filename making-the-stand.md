@@ -4,6 +4,19 @@ The two dots on the base mark the same calendar date in 2021 and 2027, exactly 3
 
 **This design has not been physically printed or fit-tested.** The preview is a render of the STL.
 
+## Test the slot first
+
+![The slot seen from the side](assets/slot-check.svg)
+
+Use [fit-sample.stl](assets/fit-sample.stl) to test a cut from the middle of the same model. It measures 12 × 14 × 18 mm and retains the slot, bevels, floor and flat base. Its solid volume is about 4.5% of the stand. Check your slicer for actual filament and time estimates.
+
+Print at 100% with the settings you intend to use. Hold the sample and insert a 10 mm strip of your card. This checks local clearance. It cannot tell you whether a full card will curl or tip. To try another gap, keep both scripts together and use matching widths in millimetres. For instance, for a wider slot run
+
+```sh
+uv run --no-project fit_sample.py --gap 1.30 -o sample-wide.stl
+uv run --no-project stand_313.py --gap 1.30 -o stand-wide.stl
+```
+
 ## Print and assemble
 
 1. Open [stand-313.stl](assets/stand-313.stl) in your slicer. Choose millimetres and 100% scale. The single piece should measure **108 × 44 × 18 mm**.

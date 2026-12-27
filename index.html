@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
-<title>313 周后 · 2021 和 2027，哪 18 天班休对调？</title>
-<meta name="description" content="365 天的星期全都一样，18 天的班休却正好相反。点选任意一天核对两年的安排，保存日历卡，免费打印 2027 年月历。">
-<meta property="og:title" content="2021 和 2027，哪 18 天班休对调？">
-<meta property="og:description" content="相隔 313 周的两本日历，拿来对一对。">
+<title>2027 年补班日历 · 5 个周末补班日与 2021 年日历对照 | 313 周后</title>
+<meta name="description" content="2027 年周末补班共 5 天。下载只含这五天的日历文件，核对 2021 年旧日历上要改的 18 天，打印全年月历。">
+<meta property="og:title" content="2027 年哪五天周末要上班？">
+<meta property="og:description" content="按周末双休安排核对，免费下载全年 5 个周末补班日或打印月历。">
 <meta property="og:image" content="https://vanilla99.github.io/313weeks/assets/preview.png">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=12">
 <script src="almanac.js" defer></script>
-<script src="main.js" defer></script>
+<script src="main.js?v=12" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -23,13 +23,20 @@
 </defs></svg>
 <header class="frame">
 <a class="brand" href="./" aria-label="313 周后首页"><img src="assets/icon.svg" width="36" height="36" alt="">313<span>周后</span></a>
-<nav><a href="#compare">18 天清单</a><a href="#paper"><svg><use href="#print"/></svg>打印月历</a><a class="why" href="#source">计算依据</a><a href="print.html" lang="en">EN</a></nav>
+<nav><a href="#compare">旧日历对照</a><a href="#paper"><svg><use href="#print"/></svg>打印月历</a><a class="why" href="#source">计算依据</a><a href="print.html" lang="en">EN</a></nav>
 </header>
 <main class="frame">
-<div class="intro">
-<h1>星期都一样，<br class="narrow">有 <em>18</em> 天的班休却反了。</h1>
-<p>2021 年和 2027 年相隔整整 313 周。选一天，看看旧日历还能不能照用。</p>
-</div>
+<section class="intro" id="makeups">
+<h1>2027 年的 <em>5</em> 个补班日</h1>
+<p>按中国大陆周末双休安排。点日期，和 2021 年的旧日历对一对。</p>
+<div class="workdays"><a href="#d0131" aria-label="1月31日 周日 春节补班"><b>1/31</b><span>周日</span></a><a href="#d0214" aria-label="2月14日 周日 春节补班"><b>2/14</b><span>周日</span></a><a href="#d0508" aria-label="5月8日 周六 劳动节补班"><b>5/8</b><span>周六</span></a><a href="#d0926" aria-label="9月26日 周日 国庆节补班"><b>9/26</b><span>周日</span></a><a href="#d1009" aria-label="10月9日 周六 国庆节补班"><b>10/9</b><span>周六</span></a></div>
+<div class="take">
+<a class="btn save" href="assets/work-weekends-2027.ics" download><svg><use href="#save"/></svg>下载 5 天补班日历</a>
+<details><summary>怎么导入？</summary>
+<p>用日历应用打开下载的 .ics 文件，或在应用里选「导入」。确认有 5 个全天事件，只导入一次。手机若只能预览，可在电脑上导入。</p>
+<p>无需订阅。文件不设闹钟，通知沿用你的日历设置。若已显示补班，直接看上表就好。</p>
+</details></div>
+</section>
 <div class="desk" id="desk">
 <section class="page" aria-label="单日对照卡">
 <div class="stack">
@@ -59,8 +66,8 @@
 <p class="scope">适用于中国大陆周六日双休、按国务院办公厅通知调休的人。轮班、校历和单位另行安排请单独核对。</p>
 <section id="compare" class="chapter">
 <div class="label">2021　/　2027</div>
-<h2>要改的 18 天，都在这里。</h2>
-<p class="dek">点日期看两年对照。没有列出的日子，两年都是上班或都是休息。</p>
+<h2>沿用 2021 年的日历？先改这 18 天。</h2>
+<p class="dek">两年的星期完全一样。这 18 天的班休正好相反。5 月 8 日、9 月 26 日和 10 月 9 日两年都补班，所以不在这张表中。</p>
 <div class="flips">
 <div><h3><b class="work">8</b> 天从休息变上班</h3><div class="links" id="toWork"></div></div>
 <div><h3><b class="rest">10</b> 天从上班变休息</h3><div class="links" id="toRest"></div></div>
@@ -71,14 +78,16 @@
 <div class="paperbody"><div class="files">
 <a href="assets/changes.pdf"><span>18 天对照及 4 处假期标注 <small>PDF　·　A4 单页</small></span><svg><use href="#save"/></svg></a>
 <a href="assets/calendar.pdf"><span>12 张可裁月历 <small>PDF　·　A4 横向 3 页，按实际大小打印</small></span><svg><use href="#save"/></svg></a>
-<a href="assets/stand-313.stl"><span>313 桌面卡座 <small>STL　·　适配 135 × 90 毫米卡片，未经实物试打</small></span><svg><use href="#save"/></svg></a>
-<a href="https://github.com/Vanilla99/313weeks/releases/download/v1.1/313weeks-1.1.zip"><span>下载整套离线版 <small>ZIP　·　网页、月历、卡座和尺寸调整说明</small></span><svg><use href="#save"/></svg></a>
+<a href="assets/fit-sample.stl" download><span>先试一小段卡槽 <small>STL　·　按原尺寸打印，捏稳后用 10 毫米宽的卡纸条试插</small></span><svg><use href="#save"/></svg></a>
+<a href="assets/stand-313.stl" download><span>313 桌面卡座 <small>STL　·　适配 135 × 90 毫米卡片，未经实物试打</small></span><svg><use href="#save"/></svg></a>
+<a href="https://github.com/Vanilla99/313weeks/releases/download/v1.2/313weeks-1.2.zip"><span>下载整套离线版 <small>ZIP　·　网页、月历、卡座和尺寸调整说明</small></span><svg><use href="#save"/></svg></a>
 </div><figure><img loading="lazy" src="assets/stand.webp" alt="二月月历放入 313 卡座后的三维渲染示意"><figcaption>卡座与月历的三维示意</figcaption></figure></div>
 </section>
 <section id="source" class="chapter"><div class="label">计算依据</div><h2>为什么刚好隔了 313 周？</h2>
-<p>从 2021 年到 2027 年的同月同日，经过一个闰日。6 × 365 ＋ 1 ＝ 2,191 天，刚好是 313 周。两年都是平年，元旦都在星期五。这个巧合不会固定每六年出现。</p>
+<p>从 2021 年到 2027 年的同月同日，经过一个闰日。6 × 365 ＋ 1 ＝ 2,191 天，刚好是 313 周。两年都是平年，元旦都在星期五。2027 年之后，下一个星期排列完全相同的年份是 2038 年。</p>
 <p>先按周一至周五上班、周末休息，再分别应用两年的放假调休通知，逐日比较。共有 18 天的班休互换。还有 2 月 6 日、6 月 12 日、6 月 13 日和 9 月 19 日这四天，两年都休息，只有假期标注变了。旧日历上的农历、节气和节日也需要另查。</p>
 <p>查看国务院办公厅的放假安排通知　<a target="_blank" rel="noreferrer" href="https://app.www.gov.cn/govdata/gov/202011/26/465359/article.html">2021 年</a>　<a target="_blank" rel="noreferrer" href="https://chinajob.mohrss.gov.cn/c/2026-11-09/635850.shtml">2027 年</a></p>
+<p>正在改旧台历，或已经试打了卡槽？欢迎<a href="https://github.com/Vanilla99/313weeks/issues/new" target="_blank" rel="noreferrer">反馈实际用法</a>。只需说明卡纸厚度和松紧，不必上传照片或私人信息。</p>
 </section>
 </main>
 <footer class="frame"><span>313 周后　·　日期在本机计算</span><a href="https://github.com/Vanilla99/313weeks" target="_blank" rel="noreferrer">代码与离线版</a></footer>

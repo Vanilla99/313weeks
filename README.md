@@ -1,16 +1,20 @@
 # 313 周后
 
+**2027 年周末补班共 5 天**，分别是 1 月 31 日、2 月 14 日、5 月 8 日、9 月 26 日和 10 月 9 日。按中国大陆周末双休安排。可[下载补班日历](https://vanilla99.github.io/313weeks/assets/work-weekends-2027.ics)，使用日历应用导入 5 个全天事件。文件不设闹钟，无需订阅。已有补班标注就不用重复导入。
+
 2027 年的 2 月 14 日是周日，和 2021 年一样。可是按当年的放假安排，2021 年这天放假，2027 年这天补班。往前翻一周看 2 月 7 日，又刚好相反。
 
-**[打开日历](https://vanilla99.github.io/313weeks/)　[直接看 18 天清单](https://vanilla99.github.io/313weeks/#compare)　[下载整套离线版](https://github.com/Vanilla99/313weeks/releases/download/v1.1/313weeks-1.1.zip)**
+**[打开日历](https://vanilla99.github.io/313weeks/)　[直接看 18 天清单](https://vanilla99.github.io/313weeks/#compare)　[下载整套离线版](https://github.com/Vanilla99/313weeks/releases/download/v1.2/313weeks-1.2.zip)**
 
 ![两本二月日历对照](assets/preview.png)
 
 ## Make a 2027 desk calendar
 
-[English edition](https://vanilla99.github.io/313weeks/print.html) · [Maker kit](https://github.com/Vanilla99/313weeks/releases/download/v1.1/313weeks-maker.zip) · [Print notes and fit check](making-the-stand.md)
+[English edition](https://vanilla99.github.io/313weeks/print.html) · [Maker kit](https://github.com/Vanilla99/313weeks/releases/download/v1.2/313weeks-maker-1.2.zip) · [Print notes and fit check](making-the-stand.md)
 
 The weekdays in 2021 and 2027 line up exactly. For a version without regional holidays, print the twelve English cards on [A4](assets/calendar-A4-en.pdf) or [US Letter](assets/calendar-Letter-en.pdf). Use landscape and actual size. Each card is 135 × 90 mm. The matching stand has been checked digitally only.
+
+**[Test the slot first](https://vanilla99.github.io/313weeks/print.html#fit)** · The small [sample STL](assets/fit-sample.stl) keeps the slot and bed orientation of the full model. Hold it and try a 10 mm strip of your stock before printing the whole stand.
 
 ## 可以怎么用
 
@@ -18,6 +22,7 @@ The weekdays in 2021 and 2027 line up exactly. For a version without regional ho
 - [再约一次](https://vanilla99.github.io/313weeks/again.html)。把那年同一天的记忆做成邀请卡。遇到补班，可单独改见面时间。自选照片和留言仅在浏览器中处理。
 - 改旧日历。[单页校正表](assets/changes.pdf)列出 18 个要改班休的日期，以及另外 4 个只改放假标注的日期。农历、节气和节日需另查。
 - 做一本桌历。把 [12 张月历](assets/calendar.pdf)按 A4 横向、实际大小打印在 3 页纸上，沿裁切线剪成 135 × 90 毫米的卡片。可以用自己已有的卡座。
+- 想先试松紧，可以只打印[一小段卡槽](assets/fit-sample.stl)。捏稳小样，裁一条 10 毫米宽的同款卡纸试插。小样只看局部配合。
 - 有 3D 打印机可以试试[配套 STL](assets/stand-313.stl)。平底朝下，标称槽宽 1.15 毫米。先看[打印和尺寸调整说明](stand-313.txt)。模型做过网格与虚拟插卡检查，还没有实物试打。
 
 ![卡座与二月月历的三维渲染，非实拍](assets/stand.webp)

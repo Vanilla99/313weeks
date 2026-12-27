@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="544" viewBox="0 0 992 544" role="img" aria-labelledby="t d">
+<title id="t">313 Weeks Later · A small slot test</title>
+<desc id="d">Side profile taken from the 12 by 14 by 18 millimetre sample mesh. A paper strip slides into the slot, ten degrees from vertical. The detail at right measures 1.15 millimetres at a right angle to the two walls.</desc>
+<defs>
+<pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse" x="6" y="15"><path d="M 0 21 V 0 H 21" fill="none" stroke="#cbd7d3" stroke-width="1"/></pattern>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#1a384a"/><path d="M0 0 V12" stroke="#315668" stroke-width="2"/></pattern>
+<clipPath id="zoom"><rect x="556" y="182" width="380" height="188" rx="1"/></clipPath>
+</defs>
+<rect width="992" height="544" fill="#f4f1e6"/>
+<rect width="480" height="544" fill="url(#grid)"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#172f42">
+<text x="37" y="47" fill="#155f5a" font-size="19" font-weight="700" letter-spacing="2">SECTION</text>
+<path d="M42 456 H451" stroke="#1a384a" stroke-width="2"/>
+<polygon points="111.000,456.000 111.000,258.898 156.105,242.661 159.495,241.604 162.987,240.964 166.531,240.750 212.922,240.750 225.030,255.450 203.739,376.200 228.261,376.200 276.399,103.200 306.042,78.000 325.809,78.000 329.353,78.214 332.845,78.854 336.235,79.911 339.472,81.368 405.000,118.718 405.000,456.000" fill="url(#hatch)" stroke="#193747" stroke-width="2"/>
+<path d="M216 376 V63" stroke="#6c8384" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M216 371 l59.7 -338.6" stroke="#e25834" stroke-width="8.53" stroke-linecap="butt"/>
+<g stroke="#bc4122" stroke-width="2" fill="none"><path d="M215 85 Q241 85 266.5 89"/><path d="M171 91 L232 91 L236 85"/></g>
+<text x="115" y="98" font-weight="700" fill="#bd3820" font-size="26">10°</text>
+<circle cx="229.2" cy="301" r="39" fill="none" stroke="#efb751" stroke-width="3.5"/>
+<path d="M266 317 L479 407 L556 347" stroke="#e0a432" stroke-width="2.25" stroke-dasharray="6 4" fill="none"/>
+<text x="130" y="421" fill="#f4f1e6" font-size="20">Front</text>
+<text x="331" y="421" fill="#f4f1e6" font-size="20">Back</text>
+<text x="258" y="505" text-anchor="middle" font-size="23" font-weight="600">12 × 14 × 18 mm</text>
+<text x="556" y="54" font-size="19" font-weight="700" fill="#155f5a" letter-spacing="2">SLOT DETAIL</text>
+<text x="554" y="112" font-size="46" font-weight="700">1.15 mm</text>
+<text x="556" y="147" font-size="23">Measured across the walls</text>
+<g clip-path="url(#zoom)">
+<rect x="556" y="182" width="380" height="188" fill="#fffcf3"/>
+<g transform="rotate(10 746 276)">
+<path fill="url(#hatch)" d="M500 130 H666 V422 H500 Z M826 130 H1000 V422 H826 Z"/>
+<path fill="#f9d5c6" d="M718.17 126 H773.83 V440 H718.17Z"/>
+<path d="M666 276 H826" stroke="#c33c20" stroke-width="3" />
+<path fill="#c33c20" d="M666 276 l14 -6 v12 Z M826 276 l-14 6 v-12 Z"/>
+<path d="M666 252 h24 v24" stroke="#c33c20" fill="none" stroke-width="2.5"/>
+</g></g>
+<text x="556" y="419" font-weight="650" font-size="25">Try a 10 mm strip of card.</text>
+<text x="556" y="456" font-size="22">Hold the sample steady. Check</text>
+<text x="556" y="487" font-size="22">the fit before printing the stand.</text>
+</g></svg>

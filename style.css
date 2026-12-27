@@ -71,3 +71,19 @@ nav{gap:1rem;font-size:.87rem}nav svg{width:1rem}
 .again+.scope{margin-top:.85rem}
 @media(max-width:420px){nav{gap:.7rem}nav svg{display:none}.brand img{margin-right:.3rem}}
 @media(max-width:345px){nav{font-size:.79rem;gap:.52rem}}
+
+.intro{padding:clamp(1.6rem,4.2vh,3rem) 0 clamp(2.1rem,5.2vh,3.6rem)}
+.intro p{margin-top:.6rem}
+.workdays{display:grid;grid-template-columns:repeat(5,1fr);max-width:570px;margin:1.35rem auto}
+.workdays a{display:flex;flex-direction:column;gap:.28rem;text-decoration:none;line-height:1.18;font-variant-numeric:tabular-nums}
+.workdays a+a{border-left:1px solid #b5bcb5}
+.workdays a:hover b,.take summary:hover{color:var(--red);text-decoration:underline}
+.workdays b{font-size:clamp(1.25rem,3.8vw,1.94rem);letter-spacing:-.035em}
+.workdays span{color:var(--muted);font-size:.9rem}
+.take{display:flex;align-items:baseline;justify-content:center;gap:1.2rem;flex-wrap:wrap;position:relative}
+.take a{display:inline-flex;align-items:center;text-decoration:none}
+.take summary{font-weight:600;font-size:.94rem;cursor:pointer;color:var(--teal)}
+.take details[open]{width:min(98%,540px);text-align:left}
+.take details[open] summary{text-align:center}
+.take details p{font-size:.95rem;line-height:1.7}
+@media(max-width:740px){.intro h1{font-size:clamp(1.55rem,7.4vw,2rem)}.intro>p{max-width:20em}.workdays{margin:1.1rem auto}.workdays span{font-size:.8rem}.take{gap:.9rem}.take summary{font-size:.87rem}}

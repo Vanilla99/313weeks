@@ -161,3 +161,12 @@ if(['#compare','#paper','#source'].includes(incoming)){
   try{history.replaceState(null,'',incoming)}catch{}
   document.querySelector(incoming).scrollIntoView({behavior:'instant'})
 }
+for(const a of $$('.workdays a')){
+  a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    changeTo(alm.find(Number(a.hash.slice(2))))
+    $('#desk').scrollIntoView({block:'start'})
+    $('#saveDay').focus({preventScroll:true})
+  })
+}

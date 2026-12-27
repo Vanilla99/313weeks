@@ -13,3 +13,9 @@ for (const d of calendar.days) {
   assert.equal((now-then)/86400000,2191)
 }
 console.log('365 days compared. 18 work/rest reversals, 4 annotation-only changes.')
+
+const ics=readFileSync(__dirname+'/assets/work-weekends-2027.ics','utf8')
+const dates=[...ics.matchAll(/^DTSTART;VALUE=DATE:2027(\d{4})\r?$/gm)].map(x=>Number(x[1]))
+assert.deepEqual(dates,[131,214,508,926,1009])
+assert.deepEqual(dates,calendar.days.filter(d=>d.now.mark==='班').map(d=>d.id))
+console.log('The 5 all-day events match the 2027 working weekends.')
