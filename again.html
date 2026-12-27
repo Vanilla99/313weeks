@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>313 周后，再约一次 · 纪念日邀请卡</title>
+<meta name="description" content="选一个 2021 年的日子，看看 313 周后那天是否补班。写张邀请卡，给当年一起出发的人。">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css">
+<script src="almanac.js" defer></script><script src="again.js" defer></script>
+</head><body>
+<header class="frame"><a class="brand" href="index.html" aria-label="313 周后首页"><img src="assets/icon.svg" width="36" height="36" alt="">313<span>周后</span></a><nav><a href="index.html" id="goHome">查班休</a><a href="index.html#paper">打印月历</a></nav></header>
+<main class="frame letter">
+<div class="write">
+<div class="label">寄给那年一起出发的人</div>
+<h1>313 周后，再约一次。</h1>
+<p class="explain">2021 和 2027，同月同日，星期也一样。<br>选个值得记住的日子，给对方写一句话。</p>
+<label for="then">2021 年的那一天</label>
+<input type="date" id="then" min="2021-01-01" max="2021-12-31" required>
+<p id="same" class="remark" aria-live="polite"></p>
+<label for="when">这次见面的日子</label>
+<input type="date" id="when" min="2027-01-01" max="2027-12-31" required>
+<div class="hints"><button id="reset">回到同一天</button><button id="near"></button></div>
+<div class="texthead"><label for="saying">想对那个人说</label><span id="length"></span></div>
+<textarea id="saying" rows="2" maxlength="42" placeholder="在这里写下你的邀请">那年没去成的海边，这次一起去吗？</textarea>
+<div class="options"><label class="upload" for="photo">换成一张旧照<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label><button id="clear" hidden>恢复插画</button></div>
+<p class="remark" id="privacy">照片和文字只在本机生成图片，不会上传。</p>
+</div>
+<section class="finished" aria-label="邀请卡预览">
+<img id="result" width="1200" height="1512" alt="邀请卡预览">
+<p role="status" id="status"></p>
+<a id="save" class="save btn" download>保存邀请卡</a>
+<p class="remark">手机也可以长按图片保存</p>
+</section>
+</main>
+<footer class="frame"><span>中国大陆双休，按两年放假通知计算</span><a href="index.html#source">计算依据</a></footer>
+</body></html>

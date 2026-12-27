@@ -58,6 +58,7 @@ function changeTo(d,focus=false){
   const turning=sel!==d
   sel=d;visibleMonth=d.month
   draw(d)
+  $('#invite').href='again.html#d'+key(d)
   if(turning){
     const leaf=$('#leaf')
     leaf.classList.remove('turn')
