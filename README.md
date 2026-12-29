@@ -56,9 +56,11 @@ The weekdays in 2021 and 2027 line up exactly. For a version without regional ho
 node check-ics.cjs work-weekends-2027.ics 2027-01-31 2027-02-14 2027-05-08 2027-09-26 2027-10-09
 ```
 
-**完整仓库 · Run from the repository root**
+**完整仓库 · [Download the source ZIP](https://github.com/Vanilla99/313weeks/archive/refs/heads/main.zip)**
 
-仓库里的日历在 `assets/` 下。从仓库根目录运行
+v1.2 离线包里有日历，没有校验脚本。下载上面的源码包并解压，或使用已克隆的仓库。在同时看到 `check-ics.cjs` 和 `assets/` 的目录里运行
+
+Run from the folder containing both `check-ics.cjs` and `assets/`. The v1.2 offline kit does not include the checker.
 
 ```sh
 node check-ics.cjs assets/work-weekends-2027.ics 2027-01-31 2027-02-14 2027-05-08 2027-09-26 2027-10-09
