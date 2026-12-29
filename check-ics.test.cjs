@@ -47,3 +47,13 @@ for (const [why, from, to, error] of [
 test('the reference list is independent of the file', () => {
   assert.throws(() => checkAllDayEvents(file, dates.slice(1)), /dates/i)
 })
+
+test('the standalone page uses the same checker, public file and expected dates', () => {
+  const html = readFileSync(__dirname + '/check-ics.html', 'utf8')
+  const cli = readFileSync(__dirname + '/check-ics.cjs', 'utf8')
+  const core = cli.slice(cli.indexOf('function requireValue('), cli.indexOf('module.exports')).trim()
+  const embedded = html.match(/<script id="checker">([\s\S]*?)<\/script>/)[1].trim()
+  assert.equal(embedded.replaceAll('\r\n', '\n'), core.replaceAll('\r\n', '\n'))
+  const sample = html.match(/<script id="sample" type="application\/json">([\s\S]*?)<\/script>/)[1]
+  assert.deepEqual(JSON.parse(sample), {dates, file})
+})

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f8f6ef">
+<title>5 events, 4 dates · .ics date checker · 313weeks</title>
+<meta name="description" content="Spot a repeated date in a five-event calendar, then restore February 14. Check one-day, all-day .ics files in your browser.">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#18182f;--muted:#595969;--paper:#f8f6ef;--rule:#d6d4ca;--red:#b42840;--green:#00654e;--accent:var(--red);--signal:#ffa7af;
+  background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,p,ol,pre{margin:0}
+body{padding:0 5% 1rem}
+body.good{--accent:var(--green);--signal:#8ce8ca}
+a,button,summary,input,textarea{color:inherit;font:inherit;touch-action:manipulation}
+a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{color:var(--green)}
+button,summary,input[type=file]{cursor:pointer}
+button{border:0;padding:0;background:none;font-weight:700}
+button,a,summary{min-height:44px}
+:focus-visible{outline:3px solid #007f80;outline-offset:4px}
+svg{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+code,pre,.filename,.month,.compare,textarea{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+header,nav,.brand,nav a,button,footer,summary,.filename,.report,.buttons{display:flex;align-items:center}
+header,footer,.report,summary{justify-content:space-between}
+header,main,footer{max-width:880px;margin:auto}
+header{height:72px;border-bottom:1.5px solid var(--ink)}
+.brand{font-size:1.44rem;letter-spacing:-.04em;font-weight:800;gap:9px}
+.brand svg{width:34px;height:34px;stroke:none}
+.brand small{font-size:.93rem;font-weight:550;letter-spacing:0;border-left:1px solid #bbb9af;margin-left:5px;padding-left:13px;color:var(--muted)}
+nav{gap:1.45rem;font-size:.94rem}
+nav a,nav button{gap:6px;text-decoration:none;justify-content:center}
+nav button{min-width:48px}
+nav a svg,footer svg{width:1em;height:1em}
+h1{text-align:center;font-size:clamp(2.5rem,7.4vw,4.85rem);line-height:1.07;letter-spacing:-.034em;font-weight:800;padding-top:clamp(1.45rem,4.2vh,3rem)}
+h1 span{display:inline-block}
+h1 span+span{color:var(--accent)}
+.lead{color:var(--muted);font-size:1.12rem;text-align:center;margin:.7rem 0 0;text-wrap:balance}
+.events{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;list-style:none;gap:clamp(.42rem,1.6vw,1rem);margin:2.15rem auto 1.8rem}
+.events li{--tint:var(--ink);text-align:center;border-radius:11px;position:relative;background:#fffef9;color:var(--tint);border:1.5px solid currentColor;box-shadow:0 4px 0 #dedbd1}
+.events li.mark{--tint:var(--accent)}
+.month{display:block;background:var(--tint);color:white;border-radius:9px 9px 0 0;font-size:.96rem;font-weight:750;letter-spacing:.12em;line-height:2.1;padding-top:.19em}
+.month:before,.month:after{content:"";position:absolute;top:-.48em;width:.34em;height:.92em;border:1.5px solid var(--paper);border-radius:6px;background:var(--tint)}
+.month:before{left:21%}.month:after{right:21%}
+.day{font-size:clamp(2rem,6.5vw,4.05rem);display:block;line-height:1.12;letter-spacing:-.045em;font-weight:850;font-variant-numeric:tabular-nums;margin-top:.08em}
+.week{display:block;font-size:.95rem;font-weight:600;margin:.05em 0 .72em}
+.report{gap:1.2rem;background:var(--ink);color:white;border-radius:14px;padding:1.4rem 1.65rem}
+.result{min-width:0}
+.filename{color:#d3d2e0;font-size:.81rem;gap:8px;line-height:1.5;overflow-wrap:anywhere}
+.filename:before{content:"";display:inline-block;background:var(--signal);width:8px;height:8px;border-radius:50%;flex:none}
+#finding{display:block;line-height:1.25;font-size:clamp(1.22rem,2.5vw,1.52rem);letter-spacing:-.016em;margin:.42rem 0}
+#output{color:var(--signal);display:block;font-size:.87rem;max-width:38ch;line-height:1.55;min-height:3.1em}
+#output span{white-space:nowrap}
+.action{min-height:50px;justify-content:center;gap:10px;line-height:1.28;padding:.8rem 1.1rem;background:#ffe197;color:var(--ink);border-radius:8px;flex:none;font-size:1rem}
+.action:hover{background:#ffedc0}
+.action:focus-visible{outline-color:white}
+.action:active{transform:translateY(1px)}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{margin-top:.75rem}
+summary{list-style:none;gap:11px;font-size:1.05rem;min-height:58px;font-weight:660;line-height:1.28}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border-right:2px solid;border-bottom:2px solid;width:8px;height:8px;transform:rotate(45deg);margin:-4px 6px 0 auto}
+details[open] summary:after{transform:rotate(225deg);margin-top:4px}
+summary:hover,details[open] summary{color:var(--green)}
+.content{padding:.15rem 0 1.4rem 31px;max-width:740px;overflow-wrap:anywhere}
+.content p+p,.content p+div,.content pre+p{margin-top:.7rem}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.compare b{font-size:.84rem}
+.compare+p{margin-top:.85rem}
+mark{background:#f7d7d6;color:#841a32;font-weight:650}
+#good-lines mark{background:#c6ecdc;color:#035a45}
+#hint,#local-result{margin-top:.42rem}
+pre{font-size:.84rem;white-space:pre-wrap;color:var(--ink);padding:.7rem .8rem;background:#eeece3;border-radius:6px;margin-top:.33rem}
+.note,.limits{font-size:.94rem;color:var(--muted)}
+.limits{margin-top:1.15rem;max-width:760px}
+label{font-weight:650;display:block;margin:.92rem 0 .38rem}
+textarea,input{display:block;width:100%;min-height:44px;max-width:100%}
+textarea{resize:vertical;padding:.72rem;background:white;border:1px solid #9797a0;border-radius:6px;line-height:1.55;font-size:16px}
+.file-pick{display:flex;gap:.7rem;align-items:center;position:relative}
+.file-pick label{background:#fffdf7;color:var(--ink);border-radius:6px;border:1px solid #8a8a93;line-height:1.4;margin:0;min-height:44px;padding:.65rem .8rem;flex:none}
+.file-pick input{position:absolute;inset:0;height:100%;opacity:0}
+.file-pick:focus-within label{outline:3px solid #007f80;outline-offset:3px}
+#selected-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.buttons{margin-top:.85rem;gap:1.5rem}
+.buttons .action{background:var(--ink);color:white}
+#clear{min-width:52px;justify-content:center}
+.buttons .action:focus-visible{outline-color:var(--green)}
+.buttons .action:disabled{opacity:.6}
+#local-result{font-weight:640;color:var(--red);white-space:pre-line;overflow-wrap:anywhere}
+#local-result:empty{display:none}
+#local-result.ok{color:var(--green)}
+footer{color:var(--muted);gap:.65rem;flex-wrap:wrap;margin-top:1.15rem;font-size:.9rem}
+footer a{display:inline-flex;align-items:center;gap:.22rem}
+:lang(zh-CN) h1{letter-spacing:-.04em}
+@media(max-width:780px){
+  .report{align-items:stretch;gap:1rem;padding:1.25rem;flex-direction:column}
+  #output{font-size:.82rem;max-width:40ch}
+  .compare{grid-template-columns:1fr}
+  .compare pre{max-width:38ch}
+}
+@media(max-width:580px){
+  body{padding:0 4.7% 1rem}
+  header{height:62px}.brand{font-size:1.18rem;gap:6px}.brand svg{width:28px;height:28px}.brand small{display:none}
+  nav{gap:.9rem;font-size:.88rem}
+  h1{font-size:clamp(1.88rem,10vw,3.42rem);padding-top:1.6rem}
+  html:lang(zh-CN) h1{font-size:9vw}
+  .lead{font-size:.94rem;margin:.55rem auto 0}
+  .events{margin:1.65rem 0 1.35rem;gap:1.65vw}
+  .events li{border-radius:7px;box-shadow:0 3px 0 #dedbd1}
+  .month{font-size:clamp(.68rem,3vw,.83rem);line-height:1.93;letter-spacing:.06em;border-radius:5px 5px 0 0}
+  .month:before,.month:after{border-width:1px}
+  .day{font-size:clamp(1.75rem,8.3vw,2.72rem);margin-top:.12em}
+  .week{font-size:.76rem;margin:0 0 .45em}
+  .report{padding:1rem 1.05rem;gap:.85rem;border-radius:11px}
+  .filename{font-size:.73rem}#finding{font-size:clamp(1rem,4.65vw,1.26rem);margin:.43rem 0 .31rem}
+  #output{font-size:clamp(.75rem,3.28vw,.88rem);min-height:3em}
+  .action{min-height:46px}
+  summary{min-height:55px;font-size:1rem}
+  details:first-of-type{margin-top:.52rem}
+  .content{padding:.12rem 0 1.17rem;font-size:.95rem}
+  .limits,.note,footer{font-size:.86rem}
+  .limits{margin-top:.95rem}footer{margin-top:.45rem;gap:0 .85rem}
+}
+@media(max-width:360px){
+  .report .action{padding:.65rem .45rem;gap:6px;font-size:.91rem}
+  nav{gap:.51rem}
+  .brand{font-size:1.09rem}
+  .lead{font-size:.86rem}
+  .report{padding:.9rem}
+  .filename{font-size:.68rem}
+  #output{font-size:.74rem;min-height:3.1em}
+  footer{font-size:.83rem}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><g transform="rotate(-7 20 20)"><rect x="4" y="6" width="32" height="31" rx="5" fill="#b42840"/><path d="M12 3v7m16-7v7" stroke="#18182f" stroke-width="4"/><path d="M10 15h20M10 22h5m3 0h4m3 0h5M10 29h5m3 0h4" stroke="#fff9e9" stroke-width="3"/></g></svg>313weeks<small data-zh=".ics 日期核对">.ics date checker</small></div>
+  <nav>
+    <a href="https://github.com/Vanilla99/313weeks#check-ics" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <button id="language" type="button" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg><span>中文</span></button>
+  </nav>
+</header>
+<main>
+  <p id="fallback">Open this file in a current browser with JavaScript enabled. 请用支持 JavaScript 的浏览器打开。</p>
+  <section id="demo" hidden>
+    <h1><span id="count"></span> <span id="unique"></span></h1>
+    <p class="lead" data-zh="2027 年中国大陆的 5 个周末补班日">Weekend workdays in mainland China, 2027</p>
+    <ol class="events" id="events" role="list"></ol>
+    <div class="report">
+      <div class="result" role="status" aria-atomic="true">
+        <div class="filename" id="filename"></div>
+        <strong id="finding"></strong>
+        <code id="output"></code>
+      </div>
+      <button type="button" class="action" id="toggle"><svg aria-hidden="true"><use href="#undo"/></svg><span></span></button>
+    </div>
+  </section>
+  <details id="changes">
+    <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span data-zh="哪两行变了？">Which two lines changed?</span></summary>
+    <div class="content">
+      <p data-zh="我把测试副本里的第二个事件从 2 月 14 日改到 1 月 31 日。五个事件的编号（UID）依然各不相同，只看数量就发现不了漏掉的那天。">I moved the second event from Feb 14 to Jan 31 in a test copy. There are still five different event IDs (UIDs). Counting them won’t tell you which day went missing.</p>
+      <div class="compare">
+        <div><b data-zh="测试副本">Test copy</b><pre id="bad-lines"></pre></div>
+        <div><b data-zh="公开原件">Original</b><pre id="good-lines"></pre></div>
+      </div>
+      <p class="note" data-zh="DTEND 标记事件结束的边界，这一天不算在内。单日全天事件要填次日。两份文件都对照同一份预期清单核查。">DTEND is exclusive, so a one-day event ends on the next date. Both versions are checked against the same independent list of expected dates.</p>
+      <p class="note"><a href="https://chinajob.mohrss.gov.cn/c/2026-11-09/635850.shtml" rel="noopener noreferrer" target="_blank" data-zh="日期依据为 2027 年放假通知第二、四、七条">2027 holiday notice, sections 2, 4 and 7</a></p>
+    </div>
+  </details>
+  <details id="personal">
+    <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6m-11 6 2.5 2.5L16 12"/></svg><span data-zh="核对自己的 .ics 文件">Check your own .ics file</span></summary>
+    <div class="content">
+      <p data-zh="只读取你选的文件。内容留在当前页面，不会上传、写回或导入日历。">Only the file you choose is read, in this tab. Nothing is uploaded, edited or imported.</p>
+      <div class="file-pick">
+        <label for="file" data-zh="选择 .ics 文件">Choose an .ics file</label>
+        <span id="selected-name"></span>
+        <input type="file" id="file" accept=".ics,text/calendar" autocomplete="off">
+      </div>
+      <label for="expected" data-zh="你预期的日期（YYYY-MM-DD）">Dates you expect (YYYY-MM-DD)</label>
+      <textarea id="expected" autocomplete="off" autocapitalize="off" spellcheck="false" rows="3" aria-describedby="hint"></textarea>
+      <p id="hint" class="note" data-zh="这里预填了示例的五天。请换成你的清单，用空格、逗号或换行分隔。">Replace the five example dates with your own list. Separate dates with spaces, commas or line breaks.</p>
+      <div class="buttons">
+        <button type="button" class="action" id="check" data-zh="在本机核对">Check locally</button>
+        <button type="button" id="clear" data-zh="清除">Clear</button>
+      </div>
+      <p id="checked-file" style="margin-top:.75rem;overflow-wrap:anywhere" hidden></p>
+      <p id="local-result" role="status" aria-atomic="true"></p>
+    </div>
+  </details>
+  <details id="scope">
+    <summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.5"/></svg><span data-zh="这个工具核对什么？">What does this check?</span></summary>
+    <div class="content">
+      <p data-zh="核对每个预期日期是否恰有一条事件，不多也不少。日期顺序不限，可以跨年。只支持本例格式的单日全天事件。">Each expected date must occur exactly once, with no extra days. Order doesn’t matter and dates can span years. This is a narrow check for single-day, all-day events in the sample format.</p>
+      <p data-zh="文件须用 CRLF 换行。事件要有唯一 UID、UTC 格式的 DTSTAMP、非空 SUMMARY、TRANSP:TRANSPARENT，以及 VALUE=DATE 格式的 DTSTART 和次日 DTEND。重复规则、提醒和取消的事件不适用。">Use CRLF line endings, a unique UID, a UTC DTSTAMP, a nonempty SUMMARY and TRANSP:TRANSPARENT. DTSTART and next-day DTEND need VALUE=DATE. Recurrences, alarms and cancelled events are rejected.</p>
+      <p data-zh="核对通过只代表符合这些规则。工具不会核实标题内容、比对已导入的日程或删除重复项。日历已有标记就不用导入。">A match only covers these rules. The checker can’t verify titles, see existing calendar entries or remove duplicates. Already marked the dates? Skip the import.</p>
+    </div>
+  </details>
+  <p class="limits" data-zh="仅核对单日全天事件。文件留在本机，页面不会访问你的日历。">Single-day, all-day events only. Files stay on this device. The checker can’t see your calendar.</p>
+</main>
+<footer>
+  <a href="https://github.com/Vanilla99/313weeks/blob/main/check-ics.cjs" target="_blank" rel="noopener noreferrer"><span data-zh="在 GitHub 查看脚本">View script on GitHub</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+  <a href="https://github.com/Vanilla99/313weeks/blob/main/assets/work-weekends-2027.ics" target="_blank" rel="noopener noreferrer"><span data-zh="查看 .ics 原件">Original .ics file</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+</footer>
+<!-- Keep this copy in sync with check-ics.cjs and the published sample. The Node tests verify both. -->
+<script id="checker">
+function requireValue(ok, message) {
+  if (!ok) throw new Error(message)
+}
+
+function dateOnly(value) {
+  const iso = value.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+  const date = new Date(iso + 'T00:00:00Z')
+  requireValue(/^\d{8}$/.test(value) && !isNaN(date) && date.toISOString().startsWith(iso), 'Invalid date: ' + value)
+  return date
+}
+
+function checkAllDayEvents(ics, expected) {
+  requireValue(expected.length, 'Supply the expected dates as YYYY-MM-DD')
+  requireValue(ics.endsWith('\r\n') && !/\r(?!\n)|(?<!\r)\n/.test(ics), 'Use CRLF line endings')
+  const lines = ics.slice(0,-2).replace(/\r\n[ \t]/g, '').split('\r\n')
+  requireValue(lines.shift()?.toUpperCase() === 'BEGIN:VCALENDAR' &&
+    lines.pop()?.toUpperCase() === 'END:VCALENDAR', 'Expected one complete VCALENDAR')
+  const dates = new Set(), uids = new Set(), header = new Map()
+  let event
+  for (const line of lines) {
+    const colon = line.indexOf(':')
+    requireValue(colon > 0, 'Invalid content line: ' + line)
+    const key = line.slice(0,colon).toUpperCase()
+    const name = key.split(';')[0]
+    const value = line.slice(colon + 1)
+    if (key === 'BEGIN' && value.toUpperCase() === 'VEVENT' && !event) {
+      event = new Map()
+      continue
+    }
+    if (key === 'END' && value.toUpperCase() === 'VEVENT' && event) {
+      for (const field of ['UID','DTSTAMP','DTSTART','DTEND','SUMMARY','TRANSP']) {
+        requireValue(event.get(field)?.trim(), 'Missing ' + field + ' in VEVENT')
+      }
+      const uid = event.get('UID')
+      requireValue(!uids.has(uid), 'Duplicate UID: ' + uid)
+      uids.add(uid)
+      const stamp = event.get('DTSTAMP')
+      requireValue(/^\d{8}T(?:[01]\d|2[0-3])[0-5]\d[0-5]\dZ$/i.test(stamp), 'Expected UTC DTSTAMP')
+      dateOnly(stamp.slice(0,8))
+      const start = dateOnly(event.get('DTSTART'))
+      const iso = start.toISOString().slice(0,10)
+      requireValue(!dates.has(iso), 'Duplicate date: ' + iso)
+      dates.add(iso)
+      // DTEND is exclusive. UTC avoids local DST changes.
+      requireValue(dateOnly(event.get('DTEND')) - start === 86400000, iso + ': DTEND must be the next day')
+      requireValue(event.get('TRANSP').toUpperCase() === 'TRANSPARENT', iso + ': expected TRANSPARENT')
+      event = undefined
+      continue
+    }
+    requireValue(!['BEGIN','END','RRULE','RDATE','EXRULE','EXDATE','RECURRENCE-ID','DURATION'].includes(name),
+      'Unexpected component or property: ' + line)
+    requireValue(name !== 'STATUS' || value.toUpperCase() !== 'CANCELLED', 'CANCELLED event')
+    if (!event) {
+      requireValue(['VERSION','PRODID','CALSCALE'].includes(name) || name.startsWith('X-'),
+        'Unexpected property outside VEVENT: ' + name)
+    }
+    if (name === 'DTSTART' || name === 'DTEND') {
+      requireValue(key === name + ';VALUE=DATE', name + ' must have VALUE=DATE')
+    }
+    const fields = event || header
+    requireValue(!fields.has(name), 'Duplicate ' + name)
+    fields.set(name,value)
+  }
+  requireValue(!event, 'Unclosed VEVENT')
+  requireValue(header.get('VERSION') === '2.0' && header.get('PRODID')?.trim(), 'Missing VERSION:2.0 or PRODID')
+  const actual = [...dates].sort()
+  const wanted = [...expected].sort()
+  requireValue(actual.length === wanted.length && actual.every((d,i) => d === wanted[i]),
+    'Unexpected dates. Expected ' + wanted.join(', ') + '. Found ' + actual.join(', '))
+  return actual
+}
+</script>
+<script id="sample" type="application/json">
+{"dates":["2027-01-31","2027-02-14","2027-05-08","2027-09-26","2027-10-09"],"file":"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nCALSCALE:GREGORIAN\r\nPRODID:-//313 Weeks Later//2027 Mainland China Work Weekends//ZH\r\nX-WR-CALNAME:2027 周末补班\r\nBEGIN:VEVENT\r\nUID:work-20270131@vanilla99.github.io\r\nDTSTAMP:20261227T005600Z\r\nDTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201\r\nSUMMARY:周日补班 · 春节调休\r\nDESCRIPTION:按中国大陆周末双休安排。以单位排班为准。\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:work-20270214@vanilla99.github.io\r\nDTSTAMP:20261227T005600Z\r\nDTSTART;VALUE=DATE:20270214\r\nDTEND;VALUE=DATE:20270215\r\nSUMMARY:周日补班 · 春节调休\r\nDESCRIPTION:按中国大陆周末双休安排。以单位排班为准。\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:work-20270508@vanilla99.github.io\r\nDTSTAMP:20261227T005600Z\r\nDTSTART;VALUE=DATE:20270508\r\nDTEND;VALUE=DATE:20270509\r\nSUMMARY:周六补班 · 劳动节调休\r\nDESCRIPTION:按中国大陆周末双休安排。以单位排班为准。\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:work-20270926@vanilla99.github.io\r\nDTSTAMP:20261227T005600Z\r\nDTSTART;VALUE=DATE:20270926\r\nDTEND;VALUE=DATE:20270927\r\nSUMMARY:周日补班 · 国庆节调休\r\nDESCRIPTION:按中国大陆周末双休安排。以单位排班为准。\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:work-20271009@vanilla99.github.io\r\nDTSTAMP:20261227T005600Z\r\nDTSTART;VALUE=DATE:20271009\r\nDTEND;VALUE=DATE:20271010\r\nSUMMARY:周六补班 · 国庆节调休\r\nDESCRIPTION:按中国大陆周末双休安排。以单位排班为准。\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const {file: original, dates} = JSON.parse(byId('sample').textContent)
+// Only the second event's dates move. Keep its UID and next-day end.
+const copy = original
+  .replace('DTSTART;VALUE=DATE:20270214', 'DTSTART;VALUE=DATE:20270131')
+  .replace('DTEND;VALUE=DATE:20270215', 'DTEND;VALUE=DATE:20270201')
+const strings = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent])
+let chinese = new URLSearchParams(location.search).get('lang') === 'zh'
+let inCopy = true
+const tr = (english, zh) => chinese ? zh : english
+
+function starts(file) {
+  return Array.from(file.replace(/\r\n[ \t]/g, '').matchAll(/^DTSTART;VALUE=DATE:(\d{8})\r?$/gim),
+    m => dateOnly(m[1]).toISOString().slice(0,10))
+}
+
+function drawDemo() {
+  const file = inCopy ? copy : original
+  const events = file.match(/^BEGIN:VEVENT\r?$/gm).length
+  const days = starts(file)
+  const unique = new Set(days)
+  let output
+  try {
+    output = 'OK: ' + checkAllDayEvents(file, dates).join(', ')
+  } catch (error) {
+    if (!inCopy || error.message !== 'Duplicate date: 2027-01-31') throw error
+    output = error.message
+  }
+  byId('count').textContent = events + tr(' events.', ' 个事件，')
+  byId('unique').textContent = unique.size + tr(' dates.', ' 个日期。')
+  document.body.classList.toggle('good', !inCopy)
+  const cards = days.map(iso => {
+    const date = new Date(iso + 'T00:00:00Z')
+    const label = options => date.toLocaleDateString(chinese ? 'zh-CN' : 'en-US', {timeZone:'UTC', ...options})
+    const card = document.createElement('li')
+    const repeated = days.indexOf(iso) !== days.lastIndexOf(iso)
+    if (repeated || (!inCopy && iso === '2027-02-14')) card.className = 'mark'
+    card.setAttribute('aria-label',label({dateStyle:'full'}) + (repeated ? tr(', repeated','，重复') : ''))
+    const day = String(date.getUTCDate())
+    for (const [name, text] of [['month',label({month:'short'}).toUpperCase()],['day',day],['week',label({weekday:'short'})]]) {
+      const part = document.createElement('span')
+      part.className = name
+      part.textContent = text
+      card.append(part)
+    }
+    return card
+  })
+  byId('events').replaceChildren(...cards)
+  byId('filename').textContent = inCopy ? tr('Demo copy','演示副本') + ' · test.ics'
+    : tr('Demo original','演示原件') + ' · work-weekends-2027.ics'
+  byId('finding').textContent = inCopy ? tr('Jan 31 repeats. Feb 14 is missing.', '1 月 31 日重复了，少了 2 月 14 日。')
+    : tr('All five dates match.', '五个日期都对上了。')
+  // Keep each ISO date together on narrow screens.
+  byId('output').replaceChildren(...output.split(' ').map((word,i) => {
+    const part = document.createElement('span')
+    part.textContent = word
+    return i ? [' ',part] : [part]
+  }).flat())
+  byId('toggle').querySelector('span').textContent = inCopy ? tr('Restore Feb 14 & recheck','恢复 2 月 14 日并复查')
+    : tr('Move Feb 14 to Jan 31','把 2 月 14 日改为 1 月 31 日')
+}
+
+function showLanguage() {
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en'
+  document.title = tr('5 events, 4 dates · .ics date checker · 313weeks','5 个事件，4 个日期 · .ics 日期核对 · 313 周后')
+  for (const [el,en] of strings) el.textContent = tr(en,el.dataset.zh)
+  byId('language').lang = chinese ? 'en' : 'zh-CN'
+  byId('language').querySelector('span').textContent = tr('中文','English')
+  drawDemo()
+  renderLocal()
+}
+
+const picker = byId('file'), expected = byId('expected'), check = byId('check')
+const localResult = byId('local-result')
+let revision = 0, status = null
+
+function renderLocal() {
+  byId('selected-name').textContent = picker.files[0]?.name ?? tr('No file chosen','未选择文件')
+  const fileLabel = byId('checked-file')
+  fileLabel.hidden = !status || !picker.files[0]
+  fileLabel.textContent = fileLabel.hidden ? '' : tr('Your file · ', '你的文件 · ') + picker.files[0].name
+  localResult.classList.toggle('ok', Boolean(status?.ok))
+  localResult.textContent = status ? tr(status.en,status.zh) : ''
+}
+function message(en,zh,ok=false) {
+  status = {en,zh,ok}
+  renderLocal()
+  if (!check.disabled) localResult.scrollIntoView({block:'nearest'})
+}
+function invalidate() {
+  revision++
+  check.disabled = false
+  status = null
+  renderLocal()
+}
+
+// Keep arbitrary content lines, event titles and UIDs out of the UI.
+function explain(error, file, wanted) {
+  const why = error.message
+  if (/^Duplicate date: \d{4}-\d{2}-\d{2}$/.test(why)) {
+    return message(why, '日期重复：' + why.slice(-10))
+  }
+  if (why.startsWith('Unexpected dates.')) {
+    const have = new Set(starts(file)), need = new Set(wanted)
+    const missing = wanted.filter(d => !have.has(d))
+    const extra = [...have].filter(d => !need.has(d))
+    const list = a => a.slice(0,4).join(', ') + (a.length > 4 ? ' …' : '')
+    const details = (a,b) => [missing.length ? a + list(missing) : '', extra.length ? b + list(extra) : ''].filter(Boolean).join('\n')
+    return message(details('Missing: ', 'Extra: '), details('缺少：', '多出：'))
+  }
+  if (why.startsWith('Duplicate UID:')) return message('Two events share a UID.', '两条事件用了相同的 UID。')
+  if (why.startsWith('Invalid date:')) return message('An event contains an invalid date.', '事件中有无效日期。')
+  if (why === 'Use CRLF line endings') return message('Use CRLF line endings, including the final line.', '请使用 CRLF 换行，最后一行也要换行。')
+  if (/^Missing (UID|DTSTAMP|DTSTART|DTEND|SUMMARY|TRANSP) in VEVENT$/.test(why)) return message(why, '事件缺少 ' + why.split(' ')[1] + '。')
+  if (why === 'Expected UTC DTSTAMP') return message(why, 'DTSTAMP 需要使用 UTC 时间。')
+  if (/^\d{4}-\d{2}-\d{2}: expected TRANSPARENT$/.test(why)) return message(why, why.slice(0,10) + ' 须设置 TRANSP:TRANSPARENT。')
+  if (/^(DTSTART|DTEND) must have VALUE=DATE$/.test(why) || why.endsWith('DTEND must be the next day')) {
+    return message('Use all-day dates with VALUE=DATE and set DTEND to the following day.', '起止都要用 VALUE=DATE，DTEND 填次日。')
+  }
+  message('This file doesn’t match the sample format. See “What does this check?” below.',
+    '文件不符合示例格式，请展开下方的“这个工具核对什么？”查看。')
+}
+
+picker.addEventListener('change',invalidate)
+expected.addEventListener('input',invalidate)
+byId('clear').addEventListener('click', () => {
+  picker.value = expected.value = ''
+  invalidate()
+})
+check.addEventListener('click', async () => {
+  invalidate()
+  const id = revision, selected = picker.files[0]
+  if (!selected) return message('Choose an .ics file first.', '请先选择 .ics 文件。')
+  const wanted = expected.value.split(/[\s,，、]+/).filter(Boolean)
+  try {
+    for (const day of wanted) {
+      requireValue(/^\d{4}-\d{2}-\d{2}$/.test(day))
+      dateOnly(day.replaceAll('-',''))
+    }
+    requireValue(wanted.length)
+  } catch {
+    return message('Enter real dates as YYYY-MM-DD, for example 2027-02-14.', '请填写有效日期，如 2027-02-14。')
+  }
+  if (new Set(wanted).size !== wanted.length) return message('Your expected list repeats a date.', '预期清单里有重复日期。')
+  check.disabled = true
+  message('Reading locally…', '正在本机读取…')
+  let file
+  try {
+    file = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await selected.arrayBuffer())
+  } catch {
+    if (id === revision) message('Couldn’t read this file as UTF-8.', '无法按 UTF-8 读取文件。')
+    return
+  } finally {
+    if (id === revision) check.disabled = false
+  }
+  if (id !== revision) return
+  try {
+    const count = checkAllDayEvents(file,wanted).length
+    message(count === 1 ? 'The date matches.' : count === 2 ? 'Both dates match.' : 'All ' + count + ' dates match.', '核对通过，共 ' + count + ' 个日期。', true)
+  } catch (error) {
+    explain(error,file,wanted)
+  }
+})
+byId('toggle').addEventListener('click', () => { inCopy = !inCopy; drawDemo() })
+byId('language').addEventListener('click', () => { chinese = !chinese; showLanguage() })
+function showEdit(target,file) {
+  const lines = file.split('BEGIN:VEVENT')[2].split('\r\n').filter(line => /^DT(START|END);/.test(line))
+  for (const line of lines) {
+    const value = document.createElement('mark')
+    value.textContent = line.slice(-8)
+    target.append(target.childNodes.length ? '\n' : '', line.slice(0,-8), value)
+  }
+}
+showEdit(byId('bad-lines'),copy)
+showEdit(byId('good-lines'),original)
+expected.value = dates.join(' ')
+showLanguage()
+byId('demo').hidden = false
+byId('fallback').hidden = true
+</script>
+</body>
+</html>

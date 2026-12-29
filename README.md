@@ -46,6 +46,14 @@ The weekdays in 2021 and 2027 line up exactly. For a version without regional ho
 
 ## 校验其他日历文件
 
+[Try the five-event demo in your browser](https://vanilla99.github.io/313weeks/check-ics.html) · [中文演示](https://vanilla99.github.io/313weeks/check-ics.html?lang=zh)
+
+Restore February 14, then repeat January 31 to see why counting events can miss a date. You can also check a file against your own list of dates. Files stay in your browser. For offline use, open `check-ics.html` from the source ZIP.
+
+在浏览器里恢复 2 月 14 日，再让 1 月 31 日重复一次。也可以自己选文件、填日期，只在本机核对。离线时打开源码包里的 `check-ics.html` 即可。
+
+### 命令行 · Node.js
+
 需要 Node.js 18 或更新版本，无需安装依赖。下面两种方法任选一种。
 
 **单独下载 · Save both files in one folder**
