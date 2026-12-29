@@ -7,6 +7,10 @@
 - **导入一次。** 日历已显示补班就不用导入。否则新建「2027 补班」日历，选它导入 5 个全天事件。无需订阅，文件没有闹钟。
 - **移除。** 隐藏或删除这本专用日历。如果导入了主日历，核对这 5 天，只删除刚导入的补班事件。
 
+**Weekend workdays in mainland China, 2027.** [Get the .ics file](https://vanilla99.github.io/313weeks/assets/work-weekends-2027.ics) for Jan 31, Feb 14, May 8, Sep 26 and Oct 9.
+
+[Check a file in your browser](https://vanilla99.github.io/313weeks/check-ics.html). The demo copy repeats Jan 31 in place of Feb 14. Open **Check your own .ics file** and enter the dates you expect. Use the same single-day, all-day format as the download.
+
 2027 年的 2 月 14 日是周日，和 2021 年一样。可是按当年的放假安排，2021 年这天放假，2027 年这天补班。往前翻一周看 2 月 7 日，又刚好相反。
 
 **[打开日历](https://vanilla99.github.io/313weeks/)　[直接看 18 天清单](https://vanilla99.github.io/313weeks/#compare)　[下载整套离线版](https://github.com/Vanilla99/313weeks/releases/download/v1.2/313weeks-1.2.zip)**
