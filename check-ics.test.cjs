@@ -1,0 +1,49 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+const {readFileSync} = require('node:fs')
+const {checkAllDayEvents} = require('./check-ics.cjs')
+
+const file = readFileSync(__dirname + '/assets/work-weekends-2027.ics', 'utf8')
+const dates = ['2027-01-31','2027-02-14','2027-05-08','2027-09-26','2027-10-09']
+
+test('the published calendar matches all five dates, regardless of list order', () => {
+  assert.deepEqual(checkAllDayEvents(file, [...dates].reverse()), dates)
+})
+
+test('another calendar can span New Year and leap day, with folded lines', () => {
+  const event = day => [
+    'BEGIN:VEVENT', 'UID:event-' + day, 'DTSTAMP:20270101T000000Z',
+    'DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + (day === '20271231' ? '20280101' : '20280301'),
+    'SUMMARY:Year-end', ' or leap day', 'TRANSP:TRANSPARENT', 'END:VEVENT'
+  ]
+  const other = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Example//EN',
+    ...event('20280229'), ...event('20271231'), 'END:VCALENDAR',''].join('\r\n')
+  const expected = ['2027-12-31','2028-02-29']
+  assert.deepEqual(checkAllDayEvents(other, expected), expected)
+})
+
+for (const [why, from, to, error] of [
+  ['duplicate UID','work-20270214@','work-20270131@',/UID/],
+  ['duplicate date','DATE:20270214','DATE:20270131',/date/i],
+  ['invalid day','DATE:20270131','DATE:20270231',/date/i],
+  ['extra day','DATE:20270201','DATE:20270202',/DTEND/],
+  ['timed event','DTSTART;VALUE=DATE:20270131','DTSTART:20270131T000000Z',/DTSTART/],
+  ['alarm','END:VEVENT','BEGIN:VALARM\r\nEND:VALARM\r\nEND:VEVENT',/VALARM/],
+  ['recurrence','END:VEVENT','RRULE:FREQ=YEARLY\r\nEND:VEVENT',/RRULE/],
+  ['cancelled event','END:VEVENT','STATUS:CANCELLED\r\nEND:VEVENT',/CANCELLED/],
+  ['duplicate field','UID:', 'UID:another\r\nUID:',/UID/],
+  ['floating timestamp','T005600Z','T005600',/DTSTAMP/],
+  ['orphan date','END:VCALENDAR','DTSTART;VALUE=DATE:20271106\r\nEND:VCALENDAR',/DTSTART/],
+  ['truncated event','END:VEVENT\r\n','',/VEVENT/],
+  ['missing calendar end','END:VCALENDAR\r\n','',/VCALENDAR/]
+]) {
+  test('reject ' + why, () => {
+    const changed = file.replace(from, to)
+    assert.notEqual(changed, file)
+    assert.throws(() => checkAllDayEvents(changed, dates), error)
+  })
+}
+
+test('the reference list is independent of the file', () => {
+  assert.throws(() => checkAllDayEvents(file, dates.slice(1)), /dates/i)
+})

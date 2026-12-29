@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
-<title>2027 年补班日历 · 5 个周末补班日与 2021 年日历对照 | 313 周后</title>
-<meta name="description" content="2027 年周末补班共 5 天。下载只含这五天的日历文件，核对 2021 年旧日历上要改的 18 天，打印全年月历。">
+<title>2027 年哪些周末要上班？5 个补班日及日历下载 | 313 周后</title>
+<meta name="description" content="2027 年 1 月 31 日、2 月 14 日、5 月 8 日、9 月 26 日和 10 月 9 日补班。下载只含这 5 天的 ICS，查看导入、避免重复和移除的方法。">
 <meta property="og:title" content="2027 年哪五天周末要上班？">
 <meta property="og:description" content="按周末双休安排核对，免费下载全年 5 个周末补班日或打印月历。">
 <meta property="og:image" content="https://vanilla99.github.io/313weeks/assets/preview.png">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script src="almanac.js" defer></script>
 <script src="main.js?v=12" defer></script>
 </head>
@@ -27,15 +27,18 @@
 </header>
 <main class="frame">
 <section class="intro" id="makeups">
-<h1>2027 年的 <em>5</em> 个补班日</h1>
-<p>按中国大陆周末双休安排。点日期，和 2021 年的旧日历对一对。</p>
+<h1>2027 年哪些周末要上班？</h1>
+<p>按中国大陆双休安排，共 <strong>5</strong> 天。<br class="narrow">点日期，和 2021 年对照。</p>
 <div class="workdays"><a href="#d0131" aria-label="1月31日 周日 春节补班"><b>1/31</b><span>周日</span></a><a href="#d0214" aria-label="2月14日 周日 春节补班"><b>2/14</b><span>周日</span></a><a href="#d0508" aria-label="5月8日 周六 劳动节补班"><b>5/8</b><span>周六</span></a><a href="#d0926" aria-label="9月26日 周日 国庆节补班"><b>9/26</b><span>周日</span></a><a href="#d1009" aria-label="10月9日 周六 国庆节补班"><b>10/9</b><span>周六</span></a></div>
 <div class="take">
-<a class="btn save" href="assets/work-weekends-2027.ics" download><svg><use href="#save"/></svg>下载 5 天补班日历</a>
-<details><summary>怎么导入？</summary>
-<p>用日历应用打开下载的 .ics 文件，或在应用里选「导入」。确认有 5 个全天事件，只导入一次。手机若只能预览，可在电脑上导入。</p>
-<p>无需订阅。文件不设闹钟，通知沿用你的日历设置。若已显示补班，直接看上表就好。</p>
+<a class="btn save" href="assets/work-weekends-2027.ics" download><svg><use href="#save"/></svg>下载补班日历 .ics</a>
+<details><summary>手机只能预览？</summary>
+<p>可在电脑上打开 .ics 文件，或在日历应用里选「导入」。核对 5 个全天事件后再确认。无需订阅，文件没有闹钟，通知取决于你的日历设置。</p>
 </details></div>
+<div class="instructions">
+<p><b>导入</b><span>已有补班标记就跳过。新建<span class="calname">「2027 补班」</span>日历，选它导入一次。</span></p>
+<p><b>移除</b><span>隐藏专用日历。若导入了主日历，按日期核对，只删新加的五条补班事件。</span></p>
+</div>
 </section>
 <div class="desk" id="desk">
 <section class="page" aria-label="单日对照卡">
@@ -87,10 +90,11 @@
 <p>从 2021 年到 2027 年的同月同日，经过一个闰日。6 × 365 ＋ 1 ＝ 2,191 天，刚好是 313 周。两年都是平年，元旦都在星期五。2027 年之后，下一个星期排列完全相同的年份是 2038 年。</p>
 <p>先按周一至周五上班、周末休息，再分别应用两年的放假调休通知，逐日比较。共有 18 天的班休互换。还有 2 月 6 日、6 月 12 日、6 月 13 日和 9 月 19 日这四天，两年都休息，只有假期标注变了。旧日历上的农历、节气和节日也需要另查。</p>
 <p>查看国务院办公厅的放假安排通知　<a target="_blank" rel="noreferrer" href="https://app.www.gov.cn/govdata/gov/202011/26/465359/article.html">2021 年</a>　<a target="_blank" rel="noreferrer" href="https://chinajob.mohrss.gov.cn/c/2026-11-09/635850.shtml">2027 年</a></p>
+<p>自己做了补班日历？用<a href="https://github.com/Vanilla99/313weeks#check-ics" target="_blank" rel="noreferrer">本地校验脚本</a>核对日期、重复事件和提醒。校验时不用上传日历。</p>
 <p>正在改旧台历，或已经试打了卡槽？欢迎<a href="https://github.com/Vanilla99/313weeks/issues/new" target="_blank" rel="noreferrer">反馈实际用法</a>。只需说明卡纸厚度和松紧，不必上传照片或私人信息。</p>
 </section>
 </main>
-<footer class="frame"><span>313 周后　·　日期在本机计算</span><a href="https://github.com/Vanilla99/313weeks" target="_blank" rel="noreferrer">代码与离线版</a></footer>
+<footer class="frame"><span>313 周后　·　日期在本机计算</span><a href="https://github.com/Vanilla99/313weeks" target="_blank" rel="noreferrer">在 GitHub 查看代码与收藏</a></footer>
 <div id="notice" role="status" hidden></div>
 <dialog id="preview"><h2>保存日历卡</h2><p>也可以长按图片或用右键另存</p><img alt="单日对照卡" id="png"><form class="buttons" method="dialog"><a id="downloadCard" class="btn save" download>下载 PNG</a><button class="btn">关闭</button></form></dialog>
 <noscript>请打开 JavaScript 使用日期对照，或直接下载上面的 PDF。</noscript>

@@ -12,7 +12,7 @@ header{height:76px;border-bottom:1px solid var(--rule)}
 nav{gap:2rem;font-size:.94rem;font-weight:550}nav a{gap:.38rem;min-height:44px}nav a:hover,footer a:hover,.files a:hover{color:var(--red)}
 .intro{padding:clamp(2rem,5vh,3.2rem) 0 clamp(2rem,5.7vh,3.6rem);text-align:center}
 h1,h2,h3{line-height:1.26;letter-spacing:-.035em}
-h1{font-size:clamp(2rem,4.05vw,3.05rem);font-weight:780}h1 em{font:italic bold 1.21em/.9 Georgia,serif;color:var(--red);letter-spacing:-.045em}
+h1{font-size:clamp(2rem,4.05vw,3.05rem);font-weight:780}
 .intro p,.dek,#source p{color:var(--muted);line-height:1.8;margin-top:.8rem}.intro p{font-size:1.07rem}.narrow{display:none}
 .desk{display:grid;grid-template-columns:43fr 55fr;gap:7%;align-items:center;max-width:998px;margin:auto;scroll-margin-top:1.85rem}
 .stack{position:relative;width:min(100%,380px);margin:7px auto 28px;isolation:isolate}
@@ -80,12 +80,16 @@ nav{gap:1rem;font-size:.87rem}nav svg{width:1rem}
 .workdays a:hover b,.take summary:hover{color:var(--red);text-decoration:underline}
 .workdays b{font-size:clamp(1.25rem,3.8vw,1.94rem);letter-spacing:-.035em}
 .workdays span{color:var(--muted);font-size:.9rem}
-.take{display:flex;align-items:baseline;justify-content:center;gap:1.2rem;flex-wrap:wrap;position:relative}
+.take{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;position:relative}
 .take a{display:inline-flex;align-items:center;text-decoration:none}
 .take summary{font-weight:600;font-size:.94rem;cursor:pointer;color:var(--teal)}
 .take details[open]{width:min(98%,540px);text-align:left}
 .take details[open] summary{text-align:center}
 .take details p{font-size:.95rem;line-height:1.7}
+.intro strong,.workdays b{color:var(--red)}
+.instructions{max-width:36rem;margin:1.15rem auto 0;text-align:left}
+.intro .instructions p{display:grid;grid-template-columns:3em 1fr;max-width:none;font-size:.93rem;line-height:1.6;text-wrap:pretty;margin-top:.4rem}
+.instructions b{color:var(--ink)}.calname{white-space:nowrap}
 @media(max-width:740px){.intro h1{font-size:clamp(1.55rem,7.4vw,2rem)}.intro>p{max-width:20em}.workdays{margin:1.1rem auto}.workdays span{font-size:.8rem}.take{gap:.9rem}.take summary{font-size:.87rem}}
 
 .again{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}

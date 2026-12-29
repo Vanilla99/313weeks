@@ -14,8 +14,11 @@ for (const d of calendar.days) {
 }
 console.log('365 days compared. 18 work/rest reversals, 4 annotation-only changes.')
 
+const {checkAllDayEvents}=require('./check-ics.cjs')
 const ics=readFileSync(__dirname+'/assets/work-weekends-2027.ics','utf8')
-const dates=[...ics.matchAll(/^DTSTART;VALUE=DATE:2027(\d{4})\r?$/gm)].map(x=>Number(x[1]))
-assert.deepEqual(dates,[131,214,508,926,1009])
-assert.deepEqual(dates,calendar.days.filter(d=>d.now.mark==='班').map(d=>d.id))
+// Cabinet notice, sections 2, 4 and 7: https://chinajob.mohrss.gov.cn/c/2026-11-09/635850.shtml
+const dates=checkAllDayEvents(ics,['2027-01-31','2027-02-14','2027-05-08','2027-09-26','2027-10-09'])
+const workingWeekends=calendar.days.filter(d=>d.now.mark==='班')
+assert.ok(workingWeekends.every(d=>[0,6].includes(d.dow) && !d.now.off))
+assert.deepEqual(dates,workingWeekends.map(d=>new Date(Date.UTC(2027,d.month-1,d.day)).toISOString().slice(0,10)))
 console.log('The 5 all-day events match the 2027 working weekends.')
