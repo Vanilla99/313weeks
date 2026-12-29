@@ -22,9 +22,25 @@ test('another calendar can span New Year and leap day, with folded lines', () =>
   assert.deepEqual(checkAllDayEvents(other, expected), expected)
 })
 
+test('reject a repeated reference date before comparing against the file', () => {
+  assert.throws(() => checkAllDayEvents(file, [...dates, dates[0]]),
+    error => error.message === 'Expected dates must be unique' && !('dateDiff' in error))
+})
+
+test('report repeated, missing and extra dates together after checking every event', () => {
+  const copy = file.replace('DATE:20270214','DATE:20270131').replace('DATE:20270215','DATE:20270201')
+  const expected = dates.slice(0,-1)
+  assert.throws(() => checkAllDayEvents(copy, expected), {
+    message: 'Duplicate date: 2027-01-31',
+    dateDiff: {repeated: ['2027-01-31'], missing: ['2027-02-14'], extra: ['2027-10-09']}
+  })
+  const invalid = copy.replace('DATE:20271009','DATE:20271345')
+  assert.throws(() => checkAllDayEvents(invalid, expected), /Invalid date/)
+})
+
 for (const [why, from, to, error] of [
   ['duplicate UID','work-20270214@','work-20270131@',/UID/],
-  ['duplicate date','DATE:20270214','DATE:20270131',/date/i],
+  ['duplicate date with mismatched end','DATE:20270214','DATE:20270131',/DTEND/],
   ['invalid day','DATE:20270131','DATE:20270231',/date/i],
   ['extra day','DATE:20270201','DATE:20270202',/DTEND/],
   ['timed event','DTSTART;VALUE=DATE:20270131','DTSTART:20270131T000000Z',/DTSTART/],

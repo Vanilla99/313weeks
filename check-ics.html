@@ -225,11 +225,13 @@ function dateOnly(value) {
 
 function checkAllDayEvents(ics, expected) {
   requireValue(expected.length, 'Supply the expected dates as YYYY-MM-DD')
+  const need = new Set(expected)
+  requireValue(need.size === expected.length, 'Expected dates must be unique')
   requireValue(ics.endsWith('\r\n') && !/\r(?!\n)|(?<!\r)\n/.test(ics), 'Use CRLF line endings')
   const lines = ics.slice(0,-2).replace(/\r\n[ \t]/g, '').split('\r\n')
   requireValue(lines.shift()?.toUpperCase() === 'BEGIN:VCALENDAR' &&
     lines.pop()?.toUpperCase() === 'END:VCALENDAR', 'Expected one complete VCALENDAR')
-  const dates = new Set(), uids = new Set(), header = new Map()
+  const dates = new Set(), repeated = new Set(), uids = new Set(), header = new Map()
   let event
   for (const line of lines) {
     const colon = line.indexOf(':')
@@ -253,7 +255,7 @@ function checkAllDayEvents(ics, expected) {
       dateOnly(stamp.slice(0,8))
       const start = dateOnly(event.get('DTSTART'))
       const iso = start.toISOString().slice(0,10)
-      requireValue(!dates.has(iso), 'Duplicate date: ' + iso)
+      if (dates.has(iso)) repeated.add(iso)
       dates.add(iso)
       // DTEND is exclusive. UTC avoids local DST changes.
       requireValue(dateOnly(event.get('DTEND')) - start === 86400000, iso + ': DTEND must be the next day')
@@ -279,8 +281,18 @@ function checkAllDayEvents(ics, expected) {
   requireValue(header.get('VERSION') === '2.0' && header.get('PRODID')?.trim(), 'Missing VERSION:2.0 or PRODID')
   const actual = [...dates].sort()
   const wanted = [...expected].sort()
-  requireValue(actual.length === wanted.length && actual.every((d,i) => d === wanted[i]),
-    'Unexpected dates. Expected ' + wanted.join(', ') + '. Found ' + actual.join(', '))
+  // Only report a complete date comparison once all events pass the format checks.
+  if (repeated.size || actual.length !== wanted.length || actual.some((d,i) => d !== wanted[i])) {
+    const duplicates = [...repeated]
+    const error = new Error(duplicates.length ? 'Duplicate date: ' + duplicates[0]
+      : 'Unexpected dates. Expected ' + wanted.join(', ') + '. Found ' + actual.join(', '))
+    error.dateDiff = {
+      repeated: duplicates,
+      missing: wanted.filter(day => !dates.has(day)),
+      extra: actual.filter(day => !need.has(day))
+    }
+    throw error
+  }
   return actual
 }
 </script>
@@ -386,18 +398,14 @@ function invalidate() {
 }
 
 // Keep arbitrary content lines, event titles and UIDs out of the UI.
-function explain(error, file, wanted) {
+function explain(error) {
   const why = error.message
-  if (/^Duplicate date: \d{4}-\d{2}-\d{2}$/.test(why)) {
-    return message(why, '日期重复：' + why.slice(-10))
-  }
-  if (why.startsWith('Unexpected dates.')) {
-    const have = new Set(starts(file)), need = new Set(wanted)
-    const missing = wanted.filter(d => !have.has(d))
-    const extra = [...have].filter(d => !need.has(d))
-    const list = a => a.slice(0,4).join(', ') + (a.length > 4 ? ' …' : '')
-    const details = (a,b) => [missing.length ? a + list(missing) : '', extra.length ? b + list(extra) : ''].filter(Boolean).join('\n')
-    return message(details('Missing: ', 'Extra: '), details('缺少：', '多出：'))
+  if (error.dateDiff) {
+    const {repeated, missing, extra} = error.dateDiff
+    const line = (label, days) => days.length && label + days.slice(0,4).join(', ') + (days.length > 4 ? ' …' : '')
+    const details = (a,b,c) => [line(a,repeated), line(b,missing), line(c,extra)].filter(Boolean).join('\n')
+    const label = repeated.length > 1 ? 'Duplicate dates: ' : 'Duplicate date: '
+    return message(details(label, 'Missing: ', 'Extra: '), details('日期重复：', '缺少：', '多出：'))
   }
   if (why.startsWith('Duplicate UID:')) return message('Two events share a UID.', '两条事件用了相同的 UID。')
   if (why.startsWith('Invalid date:')) return message('An event contains an invalid date.', '事件中有无效日期。')
@@ -449,7 +457,7 @@ check.addEventListener('click', async () => {
     const count = checkAllDayEvents(file,wanted).length
     message(count === 1 ? 'The date matches.' : count === 2 ? 'Both dates match.' : 'All ' + count + ' dates match.', '核对通过，共 ' + count + ' 个日期。', true)
   } catch (error) {
-    explain(error,file,wanted)
+    explain(error)
   }
 })
 byId('toggle').addEventListener('click', () => { inCopy = !inCopy; drawDemo() })
