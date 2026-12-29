@@ -46,11 +46,25 @@ The weekdays in 2021 and 2027 line up exactly. For a version without regional ho
 
 ## 校验其他日历文件
 
-需要 Node.js 18 或更新版本，不装依赖。下载 [check-ics.cjs](check-ics.cjs)，在文件名后列出预期日期，顺序不限。把文件和日期换成自己的即可跨年复用。
+需要 Node.js 18 或更新版本，无需安装依赖。下面两种方法任选一种。
+
+**单独下载 · Save both files in one folder**
+
+把 [check-ics.cjs](https://vanilla99.github.io/313weeks/check-ics.cjs) 和 [work-weekends-2027.ics](https://vanilla99.github.io/313weeks/assets/work-weekends-2027.ics) 保存在同一文件夹。在这个文件夹里运行
+
+```sh
+node check-ics.cjs work-weekends-2027.ics 2027-01-31 2027-02-14 2027-05-08 2027-09-26 2027-10-09
+```
+
+**完整仓库 · Run from the repository root**
+
+仓库里的日历在 `assets/` 下。从仓库根目录运行
 
 ```sh
 node check-ics.cjs assets/work-weekends-2027.ics 2027-01-31 2027-02-14 2027-05-08 2027-09-26 2027-10-09
 ```
+
+核对通过会显示 `OK:` 和 5 个日期。要校验自己的日历，换掉命令中的文件路径和预期日期即可。日期可以跨年，顺序不限。
 
 这个例子只核对与本站格式相同的单日全天事件。文件用 CRLF 换行，日期不能重复或缺漏。每条事件须有独立 UID、UTC 时间戳、标题和透明状态，起止都用 `VALUE=DATE`，结束日期为次日。拒绝重复规则和闹钟。它不会读取设备日历或查出已经导入的副本。规则参考 [RFC 5545 的事件定义](https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1)。
 
