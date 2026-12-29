@@ -2,9 +2,10 @@
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
 const months=$('#month'), grid=$('#calendar'), art=$('#art')
-const pickDate=()=>alm.find(Number(location.hash.match(/^#d(\d{4})$/)?.[1]))||alm.find(214)
+const homeTitle=document.title
+const pickDate=()=>alm.find(Number(location.hash.match(/^#d(\d{4})$/)?.[1]))
 const pad=n=>String(n).padStart(2,'0')
-let sel=pickDate(), visibleMonth=sel.month, timer
+let sel, visibleMonth, timer
 const key=d=>pad(d.month)+pad(d.day)
 function statusText(d){
   return d.month+'月'+d.day+'日 星期'+d.week+'，2021 年'+d.old.word+'，2027 年'+d.now.word
@@ -55,7 +56,12 @@ function draw(d) {
 }
 function changeTo(d,focus=false){
   if(!d)return
-  const turning=sel!==d
+  const turning=sel&&sel!==d, hash='#d'+key(d)
+  // Keep the homepage and section links intact on the first render.
+  if(sel&&location.hash!==hash){
+    try{history.replaceState(null,'',hash)}catch{}
+  }
+  if(location.hash===hash)document.title='2027年'+d.month+'月'+d.day+'日 · '+d.now.word+' | 313 周后'
   sel=d;visibleMonth=d.month
   draw(d)
   $('#invite').href='again.html#d'+key(d)
@@ -67,9 +73,6 @@ function changeTo(d,focus=false){
   }
   $('#summary').textContent=statusText(d)
   $$('.links button').forEach(b=>b.setAttribute('aria-pressed',String(+b.value===d.id)))
-  if(location.hash!=='#d'+key(d)){
-    try{history.replaceState(null,'','#d'+key(d))}catch{}
-  }
   renderGrid()
   if(focus)grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
 }
@@ -147,19 +150,22 @@ $('#saveDay').onclick=()=>{
 }
 $('#copyDay').onclick=async()=>{
  const base=location.protocol==='file:'?'https://vanilla99.github.io/313weeks/':location.href.split('#')[0]
- const url=base+'#d'+key(sel)
- try{await navigator.clipboard.writeText(url);notify('已复制 '+sel.month+' 月 '+sel.day+' 日的链接')}
+ const day=sel
+ const url=base+'#d'+key(day)
+ try{await navigator.clipboard.writeText(url);notify('已复制 '+day.month+' 月 '+day.day+' 日的链接')}
  catch{window.prompt('复制这一天的链接',url)}
 }
 window.addEventListener('hashchange',()=>{
- if(/^#d\d{4}$/.test(location.hash)){changeTo(pickDate());$('#desk').scrollIntoView({block:'start'})}
+ const day=pickDate()
+ if(day){changeTo(day);$('#desk').scrollIntoView({block:'start'})}
+ else document.title=homeTitle
 })
 addLinks()
-const incoming=location.hash
-changeTo(sel)
-if(['#compare','#paper','#source'].includes(incoming)){
-  try{history.replaceState(null,'',incoming)}catch{}
-  document.querySelector(incoming).scrollIntoView({behavior:'instant'})
+const incoming=pickDate()
+changeTo(incoming||alm.find(214))
+if(incoming)$('#desk').scrollIntoView({behavior:'instant'})
+else if(['#compare','#paper','#source'].includes(location.hash)){
+  $(location.hash).scrollIntoView({behavior:'instant'})
 }
 for(const a of $$('.workdays a')){
   a.addEventListener('click',e=>{
